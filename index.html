@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BV 法規公告每日追蹤</title>
+<meta name="description" content="每日整理 Bureau Veritas CPS 新聞中心商業公告的追蹤頁面，保留近三個月資料。可依關鍵字、地區與日期搜尋，每則有中文重點摘要與原文連結，並列出每日檢查紀錄。白底報刊風格，紅色標籤。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#eef2f4);--mut:light-dark(#5a636a,#9fb0ba);--red:#e3120b;--sl:light-dark(#2e6f8e,#7fb8d4);--pn:light-dark(#e3ecf0,#18262d);--rule:light-dark(#d5dde1,#2a3a42)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Noto Serif TC",serif;line-height:1.2;margin:0}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+a{color:var(--sl)}
+button,input{font:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.tab{display:inline-block;background:var(--red);color:#fff;font-weight:700;padding:6px 14px;font-size:14px}
+header{padding:28px 0 0}
+header h1{font-size:clamp(30px,5vw,48px);margin:18px 0 12px;max-width:20ch}
+.lede{font-size:17px;color:var(--mut);max-width:64ch;margin:0}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));margin-top:26px;border-top:3px solid var(--ink)}
+.stat div{padding:14px 18px 10px 0;border-right:1px solid var(--rule)}
+.stat div:last-child{border-right:0}
+.stat b{display:block;font-family:"Noto Serif TC",serif;font-size:clamp(22px,3vw,30px);line-height:1.2}
+.stat span{font-size:14px;color:var(--mut)}
+#today{color:var(--red)}
+</style>
+<header class="w">
+  <span class="tab">法規公告每日追蹤</span>
+  <h1>Bureau Veritas CPS 商業公告整理</h1>
+  <p class="lede">每天台灣時間早上 8:00 檢查 BV 新聞中心「Business publication」類別，整理前一天的新公告並附上中文重點。本頁保留近三個月的資料，可依關鍵字搜尋，點標題即可前往原文。</p>
+  <div class="stat">
+    <div><b id="sDay">—</b><span>當日更新</span></div>
+    <div><b id="sTotal">—</b><span>近三個月公告</span></div>
+    <div><b id="sUpd">—</b><span>最後更新</span></div>
+  </div>
+</header>
+
+<style>
+nav.tabs{display:flex;gap:4px;margin-top:26px;border-bottom:3px solid var(--ink)}
+nav.tabs a{padding:10px 18px;min-height:44px;text-decoration:none;color:var(--ink);font-weight:500;border:1px solid transparent;border-bottom:0}
+nav.tabs a[aria-current=page]{background:var(--ink);color:var(--bg)}
+nav.tabs a:focus-visible{outline:3px solid var(--sl);outline-offset:2px}
+</style>
+<div class="w" style="border-bottom:3px solid var(--ink);margin-top:26px"></div>
+<div id="vNews">
+
+<style>
+.tools{position:sticky;top:0;z-index:5;background:var(--bg);padding:18px 20px 14px;border-bottom:1px solid var(--rule)}
+.q{display:flex;gap:10px}
+.q input{flex:1;font-size:16px;padding:12px 14px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:0;min-height:48px}
+.q input:focus-visible,.chip:focus-visible,.q button:focus-visible{outline:3px solid var(--sl);outline-offset:2px}
+.q button{border:0;background:var(--ink);color:var(--bg);padding:0 18px;min-height:48px;cursor:pointer}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.row .lb{font-size:14px;color:var(--mut);margin-right:4px}
+.chip{border:1px solid var(--rule);background:var(--bg);color:var(--ink);padding:6px 12px;min-height:36px;cursor:pointer;font-size:14px}
+.chip[aria-pressed=true]{background:var(--sl);border-color:var(--sl);color:#fff}
+#info{font-size:14px;color:var(--mut);margin-top:10px}
+</style>
+<div class="w tools">
+  <div class="q"><input id="q" type="search" placeholder="搜尋標題、摘要、法規編號或關鍵字，例如 PFAS、玩具、Prop 65" aria-label="搜尋"><button id="clr" type="button">清除</button></div>
+  <div class="row" id="rng"><span class="lb">期間</span></div>
+  <div class="row" id="reg"><span class="lb">地區</span></div>
+  <div id="info" aria-live="polite"></div>
+</div>
+
+<style>
+.day{display:grid;grid-template-columns:150px minmax(0,1fr);gap:24px;padding:26px 0;border-bottom:1px solid var(--rule)}
+.day>h2{font-size:20px;position:relative}
+.day>h2 small{display:block;font-family:"Noto Sans TC",sans-serif;font-size:13px;color:var(--mut);font-weight:400;margin-top:4px}
+.card+.card{margin-top:26px;padding-top:26px;border-top:1px dashed var(--rule)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 10px;font-size:13px;color:var(--mut);margin-bottom:6px}
+.meta .rg{background:var(--pn);color:var(--sl);padding:1px 8px;font-weight:500}
+.card h3{font-size:20px}
+.card h3 a{color:var(--ink);text-decoration:none}
+.card h3 a:hover{color:var(--red);text-decoration:underline}
+.en{font-size:14px;color:var(--mut);margin:4px 0 0}
+.card ul{margin:10px 0 0;padding-left:20px}
+.card li{margin:4px 0}
+.go{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-weight:500;min-height:44px}
+mark{background:light-dark(#ffe58a,#6b5a00);color:inherit;padding:0 1px}
+.empty{padding:40px 0;color:var(--mut)}
+@media(max-width:700px){.day{grid-template-columns:1fr;gap:10px}}
+</style>
+<main class="w" id="list"><p class="empty">載入中…</p></main>
+
+
+<style>
+.checks{border-top:3px solid var(--ink);margin-top:48px;padding:28px 0 8px}
+.checks h2{font-size:26px;margin-bottom:6px}
+.checks p.sub{color:var(--mut);margin:0 0 16px}
+.ck{display:grid;grid-template-columns:120px 110px minmax(0,1fr);gap:14px;padding:10px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.ck .n0{color:var(--mut)}
+.ck .n1{color:var(--red);font-weight:700}
+@media(max-width:600px){.ck{grid-template-columns:1fr 1fr}.ck span:last-child{grid-column:1/-1}}
+footer{padding:28px 0 48px;color:var(--mut);font-size:14px}
+</style>
+<section class="w checks">
+  <h2>每日檢查紀錄</h2>
+  <p class="sub">沒有新公告的日子也會記錄在這裡，並寄出「今日無更新」通知。</p>
+  <div id="ck"></div>
+</section>
+</div>
+
+<footer class="w">
+  <p>資料來源：<a href="https://www.cps.bureauveritas.com/newsroom?tag=All&items_per_page=10&type=business_publication&filter_year=all">Bureau Veritas CPS Newsroom — Business publication</a>。中文摘要由系統整理，僅供參考，實際要求以原文及法規正式文本為準。</p>
+  <p>本檔案為每日通知信附件，下載後以瀏覽器開啟即可使用，不需安裝或登入。</p>
+</footer>
+
+<script id="data" type="application/json">{
+ "source": "https://www.cps.bureauveritas.com/newsroom?tag=All&items_per_page=10&type=business_publication&filter_year=all",
+ "updated": "2026-12-15",
+ "retention_days": 92,
+ "checks": [
+  {
+   "date": "2026-12-15",
+   "covers": "2026-12-14 至 2026-12-15",
+   "new": 2,
+   "note": "新增 2 則美國 CPSC 公告：FTZ 產品電子申報期限、搖籃及嬰兒睡籃標準改版徵求意見。"
+  },
+  {
+   "date": "2026-12-14",
+   "covers": "2026-09-14 至 2026-12-13",
+   "new": 18,
+   "note": "開始追蹤，已補入近三個月的 18 則公告。"
+  }
+ ],
+ "items": [
+  {
+   "id": "26B-094",
+   "date": "2026-12-15",
+   "region": "美國",
+   "tags": [
+    "CPSC",
+    "eFiling",
+    "對外貿易區"
+   ],
+   "title_en": "U.S. Consumer Product Safety Commission eFiling: January 8, 2027 Deadline for Foreign Trade Zones (FTZs)",
+   "title_zh": "美國 CPSC 電子申報：對外貿易區（FTZ）產品 2027/1/8 截止",
+   "summary": [
+    "依 16 CFR Part 1110，進口商須透過 CBP 的 ACE 系統，以電子方式申報 GCC 或 CPC 證書資料。",
+    "一般進口產品已於 2026/7/8 開始適用；從對外貿易區提領進入美國市場的產品，則延後至 2027/1/8 適用。",
+    "申報內容包括產品識別、適用法規、認證方、製造資訊及測試資訊；建議在期限前確認涵蓋產品、證書資料完整度，並與報關行確認準備情況。"
+   ],
+   "url": "https://www.cps.bureauveritas.com/newsroom/us-consumer-product-safety-commission-efiling-january-8-2027-deadline-foreign-trade-zones"
+  },
+  {
+   "id": "26B-093",
+   "date": "2026-12-15",
+   "region": "美國",
+   "tags": [
+    "CPSC",
+    "嬰兒床",
+    "ASTM F2194"
+   ],
+   "title_en": "CPSC Publishes Notice of Availability (NOA) and Request for Comment within Federal Register for Revised Bassinets and Cradles ASTM Standard (F2194-26e1)",
+   "title_zh": "CPSC 就搖籃及嬰兒睡籃標準 ASTM F2194-26e1 改版發布通知並徵求意見",
+   "summary": [
+    "CPSC 於 2026/12/14 在聯邦公報發布通知，16 CFR 1218 目前引用 ASTM F2194-25，徵求對新版是否提升安全的意見；意見截止日為 2026/12/28。",
+    "2026 年版修訂床墊配置要求，新增布料／網布產品床墊與床墊支撐厚度、底部與側邊間隙、睡眠面硬度等要求，並修訂警語；26e1 版只有兩處編輯性修正。",
+    "若修訂後的最終規則刊登，暫定於刊登後 180 天生效。"
+   ],
+   "url": "https://www.cps.bureauveritas.com/newsroom/cpsc-publishes-notice-availability-noa-and-request-comment-within-federal-register-revised"
+  },
+  {
+   "id": "26B-092",
+   "date": "2026-12-03",
+   "region": "美國",
+   "tags": [
+    "化妝品",
+    "FDA"
+   ],
+   "title_en": "U.S. FDA Launches Cosmetic Product Facility Database",
+   "title_zh": "美國 FDA 推出化妝品工廠登記資料庫",
+   "summary": [
+    "FDA 公開所有已登記的化妝品工廠，目前超過 21,000 家，可用 FEI 編號、公司名稱或地址查詢。",
+    "資料庫每季更新，只列出有效登記，不顯示各工廠生產哪些產品。",
+    "工廠登記須每兩年更新一次；登記資料變更或註銷，須在 60 天內申報。"
+   ],
+   "url": "https://www.cps.bureauveritas.com/newsroom/us-fda-launches-cosmetic-product-facility-database"
+  },
+  {
+   "id": "26B-091",
+   "date": "2026-12-01",
+   "region": "歐盟",
+   "tags": [
+    "POPs",
+    "化學品",
+    "MCCPs"
+   ],
+   "title_en": "EU POP: Restriction of Medium Chain Chlorinated Paraffins",
+   "title_zh": "歐盟 POPs 法規：限制中鏈氯化石蠟（MCCPs）",
+   "summary": [
+    "法規 (EU) 2026/2035 將 MCCPs 列入 POPs 法規附件 I，2026/12/16 起適用。",
+    "物質、混合物及成品中，以非故意微量汙染物存在時，上限為 1000 mg/kg；部分回收材料可放寬至 20000 mg/kg，期限到 2028/12/16。",
+    "車輛及機械備品、醫療設備、軟質 PVC 電線電纜、密封劑與塗料等用途有豁免，分別在 2028 至 2041 年間到期。"
+   ],
+   "url": "https://www.cps.bureauveritas.com/newsroom/eu-pop-restriction-medium-chain-chlorinated-paraffins"
+  },
+  {
+   "id": "26B-090",
+   "date": "2026-11-30",
+   "region": "歐盟",
+   "tags": [
+    "POPs",
+    "PFAS",
+    "PFCAs"
+   ],
+   "title_en": "EU POP: Restriction of Long-Chain Perfluorocarboxylic Acids, Their Salts and Related Compounds",
+   "title_zh": "歐盟 POPs 法規：限制長鏈全氟羧酸（C9–C21 PFCAs）及其鹽類與相關物質",
+   "summary": [
+    "法規 (EU) 2026/1972 將 C9–C21 PFCAs 列入 POPs 法規，2026/12/16 起適用。",
+    "混合物及成品中，C9–C21 PFCAs 及其鹽類合計上限 0.025 mg/kg，相關物質上限 0.26 mg/kg。",
+    "含氟塑膠、PTFE 微粉、消防泡沫、半導體備品有暫時豁免；REACH 附件 XVII 第 68 項中 C9–C14 的規定將刪除，避免重複規範。"
+   ],
+   "url": "https://www.cps.bureauveritas.com/newsroom/eu-pop-restriction-long-chain-perfluorocarboxylic-acids-their-salts-and-related-compounds"
+  },
+  {
+   "id": "26B-089",
+   "date": "2026-11-19",
+   "region": "美國加州",
+   "tags": [
+    "Prop 65",
+    "和解"
+   ],
+   "title_en": "California Proposition 65 Settlements",
+   "title_zh": "加州 65 號提案和解案彙整",
+   "summary": [
+    "彙整 2026 年第三季至第四季初完成的和解，涵蓋九類產品，包括醫護服、手提袋、熱感紙、陶瓷器、皮革製品、黏著劑等。",
+    "限值包括：總氟低於 50 ppm、DEHP 1000 ppm、BPA 20 ppm、BPS 100 ppm、甲苯 1000 ppm。",
+    "陶瓷器外部標示的鉛限值為 600 ppm、鎘為 2400 ppm；杯口區的鉛限值為 25 ppm、鎘為 800 ppm。"
+   ],
+   "url": "https://www.cps.bureauveritas.com/newsroom/california-proposition-65-settlements-15"
+  },
+  {
+   "id": "26B-088",
+   "date": "2026-11-14",
+   "region": "美國加州",
+   "tags": [
+    "Prop 65",
+    "PFAS"
+   ],
+   "title_en": "California Proposition 65 News of Note",
+   "title_zh": "加州 65 號提案近期動態",
+   "summary": [
+    "OEHHA 擬將 PFBA、PFDA、PFHxA 三種 PFAS 及其鹽類，以生殖毒性列入 Prop 65 清單；意見截止日為 2027/1/14。",
+    "州長簽署 AB 2577，規定和解須包含合規的警示、合理的律師費與罰款，以及具公益性的措施。"
+   ],
+   "url": "https://www.cps.bureauveritas.com/newsroom/california-proposition-65-news-note"
+  },
+  {
+   "id": "26B-087",
+   "date": "2026-11-13",
+   "region": "美國加州",
+   "tags": [
+    "DTSC",
+    "鄰苯二甲酸酯",
+    "兒童產品"
+   ],
+   "title_en": "California Seeks Comments on Draft Priority Product Profile for Phthalates in Children’s Products",
+   "title_zh": "加州就兒童產品中鄰苯二甲酸酯的優先產品草案徵求意見",
+   "summary": [
+    "DTSC 依《更安全消費品法規》，擬將兒童產品中的鄰苯二甲酸酯列為優先產品，定案後將進入立法程序。",
+    "涵蓋 12 歲以下兒童用品，包括育兒用品、服裝鞋類、家具遊具、飾品及玩具。",
+    "對象為中鏈（C3–C6）及長鏈（C7 以上）鄰苯二甲酸酯，例如 DBP、DEHP、DiNP。意見截止時間為 2026/12/21 太平洋時間 23:59。"
+   ],
+   "url": "https://www.cps.bureauveritas.com/newsroom/california-seeks-comments-draft-priority-product-profile-phthalates-childrens-products"
+  },
+  {
+   "id": "26B-086",
+   "date": "2026-11-12",
+   "region": "美國加州",
+   "tags": [
+    "雙酚",
+    "熱感紙",
+    "收據"
+   ],
+   "title_en": "California Passes Ban on Bisphenol‑Containing Paper Proof of Purchase",
+   "title_zh": "加州立法禁止紙本收據含雙酚類物質",
+   "summary": [
+    "州長於 2026/9/30 簽署 AB 1604，禁止在紙本收據中刻意添加雙酚類物質。",
+    "BPA 自 2028/1/1 起禁用；包括 BPS 在內的所有雙酚類，自 2029/1/1 起禁用。"
+   ],
+   "url": "https://www.cps.bureauveritas.com/newsroom/california-passes-ban-bisphenol-containing-paper-proof-purchase"
+  },
+  {
+   "id": "26B-085",
+   "date": "2026-11-04",
+   "region": "美國加州",
+   "tags": [
+    "Prop 65",
+    "季度統計"
+   ],
+   "title_en": "CA Proposition 65: Settlements/Judgements Summary for Q3 2026",
+   "title_zh": "加州 65 號提案：2026 年第三季和解與判決統計",
+   "summary": [
+    "件數最多的產品類別：食品及膳食補充品（43%）、廚房用品及餐具（12%）。",
+    "重金屬占 65%，其中鉛 244 件、鎘 28 件；鄰苯二甲酸酯占 15%，其中 DEHP 47 件。",
+    "PFAS 有 8 件；六價鉻 7 件，全部是皮革製品。"
+   ],
+   "url": "https://www.cps.bureauveritas.com/newsroom/ca-proposition-65-settlementsjudgements-summary-q3-2026"
+  },
+  {
+   "id": "26B-084",
+   "date": "2026-11-04",
+   "region": "美國加州",
+   "tags": [
+    "Prop 65",
+    "60 日通知",
+    "季度統計"
+   ],
+   "title_en": "CA Proposition 65: 60 Day Notice Summary for Q3 2026",
+   "title_zh": "加州 65 號提案：2026 年第三季 60 日違規通知統計",
+   "summary": [
+    "食品（含酒類）及草本補充品占通知的 65%，其中以鉛 718 件最多。",
+    "整體而言，重金屬占 74%（鉛 976 件），鄰苯二甲酸酯約占 7%。",
+    "皮革製品的六價鉻通知增加到 60 件，服裝類也開始出現 BPS 通知。"
+   ],
+   "url": "https://www.cps.bureauveritas.com/newsroom/ca-proposition-65-60-day-notice-summary-q3-2026"
+  },
+  {
+   "id": "26B-083",
+   "date": "2026-10-29",
+   "region": "英國",
+   "tags": [
+    "玩具",
+    "指定標準"
+   ],
+   "title_en": "UK Toy Safety Designated Standards List Updated",
+   "title_zh": "英國更新玩具安全指定標準清單",
+   "summary": [
+    "英國商業貿易部於 2026/10/22 發布公告 0143/26，適用英格蘭、威爾斯及蘇格蘭。",
+    "EN 71-4:2020+A1:2025（化學實驗組）取代 2020 年版；新增 EN 71-15:2025（泡棉玩具材料中的甲醯胺）及 EN 71-16:2025（TCEP、TCPP、TDCP 阻燃劑）。",
+    "符合上述標準即可推定符合法規；來源未載明生效日期。"
+   ],
+   "url": "https://www.cps.bureauveritas.com/newsroom/uk-toy-safety-designated-standards-list-updated"
+  },
+  {
+   "id": "26B-082",
+   "date": "2026-10-14",
+   "region": "紐西蘭",
+   "tags": [
+    "POPs",
+    "PFAS",
+    "MCCPs"
+   ],
+   "title_en": "New Zealand Bans Three Persistent Organic Pollutants (POPs)",
+   "title_zh": "紐西蘭禁用三種持久性有機汙染物",
+   "summary": [
+    "依 2026/9/10 通過的 HSNO 修正命令，禁用陶斯松、長鏈 PFCAs 及相關物質、中鏈氯化石蠟（MCCPs）。",
+    "長鏈 PFCAs 及 MCCPs 自 2026/12/16 起禁用；陶斯松自 2027/7/8 起禁用，且不設任何豁免用途。",
+    "備品、航太國防及部分建築、醫療用途有限期豁免；2026/12/16 前已在紐西蘭境內的成品不受期限限制。"
+   ],
+   "url": "https://www.cps.bureauveritas.com/newsroom/new-zealand-bans-three-persistent-organic-pollutants-pops"
+  },
+  {
+   "id": "26B-081",
+   "date": "2026-10-02",
+   "region": "美國加州",
+   "tags": [
+    "尿布",
+    "成分揭露",
+    "標示"
+   ],
+   "title_en": "California Passes Labeling & Website Ingredient Disclosure Law for Children's Diapers",
+   "title_zh": "加州通過兒童尿布成分標示及網站揭露法案",
+   "summary": [
+    "州長於 2026/9/28 簽署 AB1901。",
+    "2029/1/1 前，外包裝須標示刻意添加的成分，並附上製造商成分專頁的網址；網站須依重量排序，列出化學名稱、CAS 號碼及功能。",
+    "2029/7/1 起，在加州銷售的尿布都必須有上述標示。"
+   ],
+   "url": "https://www.cps.bureauveritas.com/newsroom/california-passes-labeling-website-ingredient-disclosure-law-childrens-diapers"
+  },
+  {
+   "id": "26B-080",
+   "date": "2026-10-02",
+   "region": "美國",
+   "tags": [
+    "CPSC",
+    "窗簾",
+    "16 CFR 1120"
+   ],
+   "title_en": "Notice of Proposed Rulemaking for Window Covering Products 16 CFR 1120",
+   "title_zh": "窗簾產品 16 CFR 1120 法規修訂提案",
+   "summary": [
+    "CPSC 於 2026/9/24 發布提案，修訂 CPSA 第 15(j) 條下窗簾產品的重大產品危害清單。",
+    "引用標準將從 ANSI/WCMA A100.1 的 2018 年版改為 2022 年版，並新增要求。不符合的現貨及訂製窗簾會被視為重大產品危害。",
+    "意見截止日為 2026/11/23。"
+   ],
+   "url": "https://www.cps.bureauveritas.com/newsroom/notice-proposed-rulemaking-window-covering-products-16-cfr-1120"
+  },
+  {
+   "id": "26B-078",
+   "date": "2026-09-25",
+   "region": "歐盟",
+   "tags": [
+    "玩具",
+    "調和標準",
+    "EN 71"
+   ],
+   "title_en": "EU Toys: New Harmonized Standards Published",
+   "title_zh": "歐盟公布玩具新調和標準",
+   "summary": [
+    "歐盟執委會於 2026/9/14 公布決定 (EU) 2026/2032，更新玩具安全指令下的調和標準。",
+    "新增 EN 71-15:2025（甲醯胺）及 EN 71-16:2025（含氯磷系阻燃劑）。",
+    "EN 71-4:2020 由 EN 71-4:2020+A1:2025 取代，舊版可沿用至 2028/3/14。"
+   ],
+   "url": "https://www.cps.bureauveritas.com/newsroom/eu-toys-new-harmonized-standards-published"
+  },
+  {
+   "id": "26B-079",
+   "date": "2026-09-24",
+   "region": "加拿大",
+   "tags": [
+    "鈕扣電池",
+    "Health Canada"
+   ],
+   "title_en": "Health Canada Issues Safety Notice for Products Containing Button and Coin Batteries",
+   "title_zh": "加拿大衛生部發布含鈕扣電池產品的安全通知",
+   "summary": [
+    "Health Canada 認定，不符合適用標準的鈕扣電池產品有誤吞風險。",
+    "非玩具產品應符合 ANSI/UL 4200A-23，玩具應符合 ASTM F963-23，或同等標準。",
+    "另須使用兒童防護包裝，並符合相關的標示及包裝標準。"
+   ],
+   "url": "https://www.cps.bureauveritas.com/newsroom/health-canada-issues-safety-notice-products-containing-button-and-coin-batteries"
+  },
+  {
+   "id": "26B-077",
+   "date": "2026-09-18",
+   "region": "歐洲",
+   "tags": [
+    "嬰兒睡袋",
+    "EN 16781"
+   ],
+   "title_en": "UPDATED Standard for Baby Sleepbag Standard EN 16781",
+   "title_zh": "嬰兒睡袋標準 EN 16781 改版",
+   "summary": [
+    "新版 EN 16781 於 2026/9/3 發布，改為以危害為基礎的架構，並釐清適用範圍、新增定義。",
+    "新增或釐清加重睡袋、拉鍊、鈕扣、夾陷危害的要求，並新增長度與兒童身高的要求。",
+    "更新頸部開口測試及遷移限值，細化熱阻要求並新增多季節標示；新增附錄 A（本質安全設計）。"
+   ],
+   "url": "https://www.cps.bureauveritas.com/newsroom/updated-standard-baby-sleepbag-standard-en-16781"
+  },
+  {
+   "id": "26B-076",
+   "date": "2026-09-17",
+   "region": "美國",
+   "tags": [
+    "防曬",
+    "FDA",
+    "OTC 專論"
+   ],
+   "title_en": "U.S. Sunscreen Monograph Updates",
+   "title_zh": "美國防曬產品 OTC 專論更新",
+   "summary": [
+    "FDA 於 2026/9/11 發布最終命令，將 PABA 及水楊酸三乙醇胺從 M020 專論中移除；若無異議，2027/9/11 生效。",
+    "2026/8/9 新增 Bemotrizinol，最高可添加 6%，並有 18 個月獨占期。",
+    "含 Bemotrizinol 的噴霧型防曬，必須不使用推進劑，或使用隔離式推進系統。"
+   ],
+   "url": "https://www.cps.bureauveritas.com/newsroom/us-sunscreen-monograph-updates"
+  },
+  {
+   "id": "26B-075",
+   "date": "2026-09-14",
+   "region": "歐盟",
+   "tags": [
+    "POPs",
+    "農藥",
+    "陶斯松"
+   ],
+   "title_en": "EU POP: Restriction of Chlorpyrifos",
+   "title_zh": "歐盟 POPs 法規：限制陶斯松（Chlorpyrifos）",
+   "summary": [
+    "法規 (EU) 2026/1423 於 2026/9/10 刊登公報，將陶斯松（CAS 2921-88-2）列入 POPs 法規。",
+    "物質、混合物或成品中的上限為 0.01 mg/kg。",
+    "法規在刊登後第 20 天生效，約為 2026/9/30（來源未明列此日期）。"
+   ],
+   "url": "https://www.cps.bureauveritas.com/newsroom/eu-pop-restriction-chlorpyrifos"
+  }
+ ]
+}</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=d=>{const [y,m,dd]=d.split("-");return `${y}/${+m}/${+dd}`};
+const wk=d=>"日一二三四五六"[new Date(d+"T00:00:00").getDay()];
+const ranges=[["all","全部（3 個月）"],["1","當日"],["7","近 7 天"],["30","近 30 天"]];
+let data=null,st={q:"",rng:"all",reg:"全部"};
+const safe=u=>/^https:\/\//.test(u)?u:"#";
+function hl(text,q){const t=esc(text);if(!q)return t;const k=esc(q).replace(/[.*+?^${}()|[\]\\]/g,"\\$&");return t.replace(new RegExp(k,"gi"),m=>`<mark>${m}</mark>`)}
+function chips(){
+  $("rng").insertAdjacentHTML("beforeend",ranges.map(([v,l])=>`<button class="chip" type="button" data-r="${v}" aria-pressed="${v===st.rng}">${l}</button>`).join(""));
+  const regs=["全部",...new Set(data.items.map(i=>i.region))];
+  $("reg").insertAdjacentHTML("beforeend",regs.map(r=>`<button class="chip" type="button" data-g="${esc(r)}" aria-pressed="${r===st.reg}">${esc(r)}</button>`).join(""));
+}
+function render(){
+  const q=st.q.trim().toLowerCase();
+  const ref=new Date(data.updated+"T00:00:00");
+  const list=data.items.filter(i=>{
+    if(st.reg!=="全部"&&i.region!==st.reg)return false;
+    if(st.rng!=="all"&&(ref-new Date(i.date+"T00:00:00"))/864e5>+st.rng)return false;
+    if(!q)return true;
+    return [i.id,i.title_en,i.title_zh,i.region,...i.tags,...i.summary].join(" ").toLowerCase().includes(q);
+  }).sort((a,b)=>b.date.localeCompare(a.date));
+  $("info").textContent=`共 ${list.length} 則公告`+(q?`，符合「${st.q.trim()}」`:"");
+  if(!list.length){$("list").innerHTML=`<p class="empty">${st.rng==="1"&&!q?`${fmt(data.updated)} 當日無更新資訊。`:"找不到符合條件的公告，請換個關鍵字或期間試試。"}</p>`;return}
+  const by={};list.forEach(i=>(by[i.date]=by[i.date]||[]).push(i));
+  const raw=st.q.trim();
+  $("list").innerHTML=Object.keys(by).map(d=>`<div class="day"><h2>${fmt(d)}<small>星期${wk(d)} · ${by[d].length} 則</small></h2><div>${by[d].map(i=>`<article class="card">
+    <div class="meta"><span class="rg">${esc(i.region)}</span><span>${hl(i.id,raw)}</span><span>${i.tags.map(t=>hl(t,raw)).join(" · ")}</span></div>
+    <h3><a href="${esc(safe(i.url))}" target="_blank" rel="noopener">${hl(i.title_zh,raw)}</a></h3>
+    <p class="en">${hl(i.title_en,raw)}</p>
+    <ul>${i.summary.map(s=>`<li>${hl(s,raw)}</li>`).join("")}</ul>
+    <a class="go" href="${esc(safe(i.url))}" target="_blank" rel="noopener">閱讀原文 ↗</a>
+  </article>`).join("")}</div></div>`).join("");
+}
+function init(d){
+  data=d;
+  $("sTotal").textContent=d.items.length+" 則";
+  const ref=new Date(d.updated+"T00:00:00"),dc=d.items.filter(i=>(ref-new Date(i.date+"T00:00:00"))/864e5<=1).length;
+  $("sDay").textContent=dc?dc+" 則":"無更新";
+  $("sUpd").textContent=fmt(d.updated);
+  $("ck").innerHTML=d.checks.map(c=>`<div class="ck"><span>${fmt(c.date)}</span><span class="${c.new?"n1":"n0"}">${c.new?c.new+" 則新公告":"無更新"}</span><span>${esc(c.note||"")}</span></div>`).join("");
+  chips();render();
+}
+$("q").addEventListener("input",e=>{st.q=e.target.value;render()});
+$("clr").addEventListener("click",()=>{st.q="";$("q").value="";render();$("q").focus()});
+document.addEventListener("click",e=>{
+  const r=e.target.closest("[data-r]"),g=e.target.closest("[data-g]");
+  if(r){st.rng=r.dataset.r;document.querySelectorAll("[data-r]").forEach(b=>b.setAttribute("aria-pressed",b===r));render()}
+  if(g){st.reg=g.dataset.g;document.querySelectorAll("[data-g]").forEach(b=>b.setAttribute("aria-pressed",b===g));render()}
+});
+
+init(JSON.parse(document.getElementById("data").textContent));
+}
+</script>
+</body>
+</html>
